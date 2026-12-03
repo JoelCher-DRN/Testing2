@@ -29,7 +29,7 @@ app.get('/about',(req,res)=>{
 app.get('/books', async (req, res) => {
   let connection;
   try {
- connection = await sql.connect(dbConfig);}catch(err1){console.error(err1);res.status(500).json({error:err1})}
+ connection = await sql.connect(dbConfig);}catch(err1){console.error(err1);res.status(500).json({error:"Live"})}
  try{
  console.log("Connection: "+connection.status);
     const result = await connection.request().query(
@@ -38,7 +38,7 @@ app.get('/books', async (req, res) => {
     res.status(200).json(result.recordset);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Die" });
+    res.status(500).json({ error: "Diegit" });
   } finally {
     if (connection) await connection.close();
   }

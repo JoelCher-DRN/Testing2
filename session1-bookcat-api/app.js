@@ -25,19 +25,23 @@ res.json([
 app.get('/about',(req,res)=>{
     res.send('aaaa');
 })
-app.get('/db_test', async (req, res) => {
+
+app.get('/books', async (req, res) => {
+  let connection;
   try {
-
-    const pool = await sql.connect(dbConfig);
-
-    const result = await pool.request()
-      .query('SELECT COUNT(*) AS Total FROM Author');
-    await pool.close();
-    res.json({ connected: true, authors: result.recordset[0].Total });
+ connection = await sql.connect(dbConfig);
+ console.log("Connection: "+connection.status);
+    const result = await connection.request().query(
+      'SELECT ISBN, Title, YearPublish, PublisherID, BookCat FROM Book'
+    );
+    res.status(200).json(result.recordset);
   } catch (err) {
-    res.status(500).json({ connected: false, error: err.message });
+    console.error(err);
+    res.status(500).json({ error: 'Database error'+err.status });
+  } finally {
+    if (connection) await connection.close();
   }
-})
+});
 
 app.get('/books/:isbn', async (req, res) => {
   let connection;

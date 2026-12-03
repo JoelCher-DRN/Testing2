@@ -27,14 +27,14 @@ app.get('/about',(req,res)=>{
 app.get('/db_test', async (req, res) => {
   try {
 
-    const pool = await sql.connect({
-      server: 'localhost',
-      port: 1433,
-      database: 'NPBookstore',
-      user: 'QWERTY',
-      password: 'DatRandomNoob',
-      options: { trustServerCertificate: true },
-    });
+    // const pool = await sql.connect({
+    //   server: 'localhost',
+    //   port: 1433,
+    //   database: 'NPBookstore',
+    //   user: 'QWERTY',
+    //   password: 'DatRandomNoob',
+    //   options: { trustServerCertificate: true },
+    // });
 
     const result = await pool.request()
       .query('SELECT COUNT(*) AS Total FROM Author');

@@ -5,6 +5,7 @@
 const express = require('express');
 const sql = require('mssql');
 const app = express();
+const dbConfig = require('./dbConfig');
 
 const cont = require('./collections/bookcopy_C');
 // const mod = require('./models');
@@ -27,14 +28,7 @@ app.get('/about',(req,res)=>{
 app.get('/db_test', async (req, res) => {
   try {
 
-    // const pool = await sql.connect({
-    //   server: 'localhost',
-    //   port: 1433,
-    //   database: 'NPBookstore',
-    //   user: 'QWERTY',
-    //   password: 'DatRandomNoob',
-    //   options: { trustServerCertificate: true },
-    // });
+    const pool = await sql.connect(dbConfig);
 
     const result = await pool.request()
       .query('SELECT COUNT(*) AS Total FROM Author');

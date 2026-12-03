@@ -37,7 +37,7 @@ app.get('/books', async (req, res) => {
     res.status(200).json(result.recordset);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: 'Database error'+err.status });
+    res.status(500).json({ error: err.status });
   } finally {
     if (connection) await connection.close();
   }
